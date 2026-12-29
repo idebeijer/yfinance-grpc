@@ -26,6 +26,12 @@ The server exposes four gRPC services:
 | `GetHistory` | `ticker.history(...)` | `repeated HistoryRow` | Supports `period` or `start`/`end`; all yfinance options (prepost, auto_adjust, repair, etc.) are forwarded |
 | `DownloadHistory` | `yf.download(...)` | `stream DownloadHistoryResponse` | Server-streaming; batches of up to 500 rows, one ticker at a time; `NOT_FOUND` if no ticker has data, otherwise symbols without data are listed in `missing-tickers` trailing metadata |
 
+## Live Quotes
+
+| RPC | yfinance | Returns | Notes |
+|-----|----------|---------|-------|
+| `StreamQuotes` | `yf.AsyncWebSocket` | `stream StreamQuotesResponse` | Server-streaming until the client cancels; one quote per Yahoo update, which comes when the price changes: about once a second for a busy stock in its session, about once a minute for an index, none while its market is closed. A ticker another stream already follows starts with its last quote. Every stream shares one upstream socket. At most half of `--max-workers` streams are open at once; past that, `RESOURCE_EXHAUSTED` |
+
 ## Corporate Actions
 
 | RPC | yfinance | Returns | Notes |
@@ -139,7 +145,7 @@ Every RPC reports failures as a gRPC status code. "No data" is not an error: a v
 |------|------|
 | `INVALID_ARGUMENT` | A required field is empty (`ticker`, `tickers`, `query`, `market`, `key`); a `tickers` entry holds more than one symbol (`"AAPL MSFT"`); yfinance rejects a `period` |
 | `NOT_FOUND` | `DownloadHistory` finds no data for any requested ticker; `GetMarketStatus` / `GetMarketSummary` get no data for the market; yfinance reports the ticker missing |
-| `RESOURCE_EXHAUSTED` | Yahoo Finance rate-limited the server; retry later |
+| `RESOURCE_EXHAUSTED` | Yahoo Finance rate-limited the server; retry later. `StreamQuotes`: the server has its limit of open streams |
 | `UNIMPLEMENTED` | The deprecated `GetEarnings` RPC |
 | `INTERNAL` | Any other failure. The message names the RPC; details stay in the server log |
 
