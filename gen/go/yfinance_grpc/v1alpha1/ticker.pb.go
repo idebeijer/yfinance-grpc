@@ -6992,6 +6992,199 @@ func (x *SecFiling) GetUrl() string {
 	return ""
 }
 
+type StreamQuotesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Tickers       []string               `protobuf:"bytes,1,rep,name=tickers,proto3" json:"tickers,omitempty"` // Ticker symbols (e.g., ["AAPL", "^GSPC"])
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StreamQuotesRequest) Reset() {
+	*x = StreamQuotesRequest{}
+	mi := &file_yfinance_grpc_v1alpha1_ticker_proto_msgTypes[108]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StreamQuotesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StreamQuotesRequest) ProtoMessage() {}
+
+func (x *StreamQuotesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_yfinance_grpc_v1alpha1_ticker_proto_msgTypes[108]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StreamQuotesRequest.ProtoReflect.Descriptor instead.
+func (*StreamQuotesRequest) Descriptor() ([]byte, []int) {
+	return file_yfinance_grpc_v1alpha1_ticker_proto_rawDescGZIP(), []int{108}
+}
+
+func (x *StreamQuotesRequest) GetTickers() []string {
+	if x != nil {
+		return x.Tickers
+	}
+	return nil
+}
+
+// One quote update. Fields Yahoo leaves out of an update are zero.
+type StreamQuotesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ticker        string                 `protobuf:"bytes,1,opt,name=ticker,proto3" json:"ticker,omitempty"`
+	Price         float64                `protobuf:"fixed64,2,opt,name=price,proto3" json:"price,omitempty"`
+	Time          *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=time,proto3" json:"time,omitempty"` // When Yahoo priced it
+	Currency      string                 `protobuf:"bytes,4,opt,name=currency,proto3" json:"currency,omitempty"`
+	Exchange      string                 `protobuf:"bytes,5,opt,name=exchange,proto3" json:"exchange,omitempty"`
+	Change        float64                `protobuf:"fixed64,6,opt,name=change,proto3" json:"change,omitempty"` // From previous_close
+	ChangePercent float64                `protobuf:"fixed64,7,opt,name=change_percent,json=changePercent,proto3" json:"change_percent,omitempty"`
+	PreviousClose float64                `protobuf:"fixed64,8,opt,name=previous_close,json=previousClose,proto3" json:"previous_close,omitempty"`
+	Open          float64                `protobuf:"fixed64,9,opt,name=open,proto3" json:"open,omitempty"`
+	DayHigh       float64                `protobuf:"fixed64,10,opt,name=day_high,json=dayHigh,proto3" json:"day_high,omitempty"`
+	DayLow        float64                `protobuf:"fixed64,11,opt,name=day_low,json=dayLow,proto3" json:"day_low,omitempty"`
+	DayVolume     int64                  `protobuf:"varint,12,opt,name=day_volume,json=dayVolume,proto3" json:"day_volume,omitempty"`
+	Bid           float64                `protobuf:"fixed64,13,opt,name=bid,proto3" json:"bid,omitempty"`
+	Ask           float64                `protobuf:"fixed64,14,opt,name=ask,proto3" json:"ask,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StreamQuotesResponse) Reset() {
+	*x = StreamQuotesResponse{}
+	mi := &file_yfinance_grpc_v1alpha1_ticker_proto_msgTypes[109]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StreamQuotesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StreamQuotesResponse) ProtoMessage() {}
+
+func (x *StreamQuotesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_yfinance_grpc_v1alpha1_ticker_proto_msgTypes[109]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StreamQuotesResponse.ProtoReflect.Descriptor instead.
+func (*StreamQuotesResponse) Descriptor() ([]byte, []int) {
+	return file_yfinance_grpc_v1alpha1_ticker_proto_rawDescGZIP(), []int{109}
+}
+
+func (x *StreamQuotesResponse) GetTicker() string {
+	if x != nil {
+		return x.Ticker
+	}
+	return ""
+}
+
+func (x *StreamQuotesResponse) GetPrice() float64 {
+	if x != nil {
+		return x.Price
+	}
+	return 0
+}
+
+func (x *StreamQuotesResponse) GetTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.Time
+	}
+	return nil
+}
+
+func (x *StreamQuotesResponse) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *StreamQuotesResponse) GetExchange() string {
+	if x != nil {
+		return x.Exchange
+	}
+	return ""
+}
+
+func (x *StreamQuotesResponse) GetChange() float64 {
+	if x != nil {
+		return x.Change
+	}
+	return 0
+}
+
+func (x *StreamQuotesResponse) GetChangePercent() float64 {
+	if x != nil {
+		return x.ChangePercent
+	}
+	return 0
+}
+
+func (x *StreamQuotesResponse) GetPreviousClose() float64 {
+	if x != nil {
+		return x.PreviousClose
+	}
+	return 0
+}
+
+func (x *StreamQuotesResponse) GetOpen() float64 {
+	if x != nil {
+		return x.Open
+	}
+	return 0
+}
+
+func (x *StreamQuotesResponse) GetDayHigh() float64 {
+	if x != nil {
+		return x.DayHigh
+	}
+	return 0
+}
+
+func (x *StreamQuotesResponse) GetDayLow() float64 {
+	if x != nil {
+		return x.DayLow
+	}
+	return 0
+}
+
+func (x *StreamQuotesResponse) GetDayVolume() int64 {
+	if x != nil {
+		return x.DayVolume
+	}
+	return 0
+}
+
+func (x *StreamQuotesResponse) GetBid() float64 {
+	if x != nil {
+		return x.Bid
+	}
+	return 0
+}
+
+func (x *StreamQuotesResponse) GetAsk() float64 {
+	if x != nil {
+		return x.Ask
+	}
+	return 0
+}
+
 var File_yfinance_grpc_v1alpha1_ticker_proto protoreflect.FileDescriptor
 
 const file_yfinance_grpc_v1alpha1_ticker_proto_rawDesc = "" +
@@ -7597,7 +7790,26 @@ const file_yfinance_grpc_v1alpha1_ticker_proto_rawDesc = "" +
 	"\x04date\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x04date\x12\x12\n" +
 	"\x04type\x18\x02 \x01(\tR\x04type\x12\x14\n" +
 	"\x05title\x18\x03 \x01(\tR\x05title\x12\x10\n" +
-	"\x03url\x18\x04 \x01(\tR\x03url2\xd1\"\n" +
+	"\x03url\x18\x04 \x01(\tR\x03url\"/\n" +
+	"\x13StreamQuotesRequest\x12\x18\n" +
+	"\atickers\x18\x01 \x03(\tR\atickers\"\x9d\x03\n" +
+	"\x14StreamQuotesResponse\x12\x16\n" +
+	"\x06ticker\x18\x01 \x01(\tR\x06ticker\x12\x14\n" +
+	"\x05price\x18\x02 \x01(\x01R\x05price\x12.\n" +
+	"\x04time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\x04time\x12\x1a\n" +
+	"\bcurrency\x18\x04 \x01(\tR\bcurrency\x12\x1a\n" +
+	"\bexchange\x18\x05 \x01(\tR\bexchange\x12\x16\n" +
+	"\x06change\x18\x06 \x01(\x01R\x06change\x12%\n" +
+	"\x0echange_percent\x18\a \x01(\x01R\rchangePercent\x12%\n" +
+	"\x0eprevious_close\x18\b \x01(\x01R\rpreviousClose\x12\x12\n" +
+	"\x04open\x18\t \x01(\x01R\x04open\x12\x19\n" +
+	"\bday_high\x18\n" +
+	" \x01(\x01R\adayHigh\x12\x17\n" +
+	"\aday_low\x18\v \x01(\x01R\x06dayLow\x12\x1d\n" +
+	"\n" +
+	"day_volume\x18\f \x01(\x03R\tdayVolume\x12\x10\n" +
+	"\x03bid\x18\r \x01(\x01R\x03bid\x12\x10\n" +
+	"\x03ask\x18\x0e \x01(\x01R\x03ask2\xbe#\n" +
 	"\rTickerService\x12Z\n" +
 	"\aGetInfo\x12&.yfinance_grpc.v1alpha1.GetInfoRequest\x1a'.yfinance_grpc.v1alpha1.GetInfoResponse\x12c\n" +
 	"\n" +
@@ -7639,7 +7851,8 @@ const file_yfinance_grpc_v1alpha1_ticker_proto_rawDesc = "" +
 	"\x12GetGrowthEstimates\x121.yfinance_grpc.v1alpha1.GetGrowthEstimatesRequest\x1a2.yfinance_grpc.v1alpha1.GetGrowthEstimatesResponse\x12u\n" +
 	"\x10GetEarningsDates\x12/.yfinance_grpc.v1alpha1.GetEarningsDatesRequest\x1a0.yfinance_grpc.v1alpha1.GetEarningsDatesResponse\x12{\n" +
 	"\x12GetHistoryMetadata\x121.yfinance_grpc.v1alpha1.GetHistoryMetadataRequest\x1a2.yfinance_grpc.v1alpha1.GetHistoryMetadataResponse\x12l\n" +
-	"\rGetSecFilings\x12,.yfinance_grpc.v1alpha1.GetSecFilingsRequest\x1a-.yfinance_grpc.v1alpha1.GetSecFilingsResponseB\xf6\x01\n" +
+	"\rGetSecFilings\x12,.yfinance_grpc.v1alpha1.GetSecFilingsRequest\x1a-.yfinance_grpc.v1alpha1.GetSecFilingsResponse\x12k\n" +
+	"\fStreamQuotes\x12+.yfinance_grpc.v1alpha1.StreamQuotesRequest\x1a,.yfinance_grpc.v1alpha1.StreamQuotesResponse0\x01B\xf6\x01\n" +
 	"\x1acom.yfinance_grpc.v1alpha1B\vTickerProtoP\x01ZVgithub.com/idebeijer/yfinance-grpc/gen/go/yfinance_grpc/v1alpha1;yfinance_grpcv1alpha1\xa2\x02\x03YXX\xaa\x02\x15YfinanceGrpc.V1alpha1\xca\x02\x15YfinanceGrpc\\V1alpha1\xe2\x02!YfinanceGrpc\\V1alpha1\\GPBMetadata\xea\x02\x16YfinanceGrpc::V1alpha1b\x06proto3"
 
 var (
@@ -7654,7 +7867,7 @@ func file_yfinance_grpc_v1alpha1_ticker_proto_rawDescGZIP() []byte {
 	return file_yfinance_grpc_v1alpha1_ticker_proto_rawDescData
 }
 
-var file_yfinance_grpc_v1alpha1_ticker_proto_msgTypes = make([]protoimpl.MessageInfo, 114)
+var file_yfinance_grpc_v1alpha1_ticker_proto_msgTypes = make([]protoimpl.MessageInfo, 116)
 var file_yfinance_grpc_v1alpha1_ticker_proto_goTypes = []any{
 	(*GetInfoRequest)(nil),                    // 0: yfinance_grpc.v1alpha1.GetInfoRequest
 	(*GetInfoResponse)(nil),                   // 1: yfinance_grpc.v1alpha1.GetInfoResponse
@@ -7764,167 +7977,172 @@ var file_yfinance_grpc_v1alpha1_ticker_proto_goTypes = []any{
 	(*GetSecFilingsRequest)(nil),              // 105: yfinance_grpc.v1alpha1.GetSecFilingsRequest
 	(*GetSecFilingsResponse)(nil),             // 106: yfinance_grpc.v1alpha1.GetSecFilingsResponse
 	(*SecFiling)(nil),                         // 107: yfinance_grpc.v1alpha1.SecFiling
-	nil,                                       // 108: yfinance_grpc.v1alpha1.FinancialStatement.ValuesEntry
-	nil,                                       // 109: yfinance_grpc.v1alpha1.BalanceSheetStatement.ValuesEntry
-	nil,                                       // 110: yfinance_grpc.v1alpha1.CashFlowStatement.ValuesEntry
-	nil,                                       // 111: yfinance_grpc.v1alpha1.GetMajorHoldersResponse.HoldersEntry
-	nil,                                       // 112: yfinance_grpc.v1alpha1.GetMultipleInfoResponse.InfoEntry
-	nil,                                       // 113: yfinance_grpc.v1alpha1.InsiderPurchaseSummaryRow.ValuesEntry
-	(*timestamppb.Timestamp)(nil),             // 114: google.protobuf.Timestamp
+	(*StreamQuotesRequest)(nil),               // 108: yfinance_grpc.v1alpha1.StreamQuotesRequest
+	(*StreamQuotesResponse)(nil),              // 109: yfinance_grpc.v1alpha1.StreamQuotesResponse
+	nil,                                       // 110: yfinance_grpc.v1alpha1.FinancialStatement.ValuesEntry
+	nil,                                       // 111: yfinance_grpc.v1alpha1.BalanceSheetStatement.ValuesEntry
+	nil,                                       // 112: yfinance_grpc.v1alpha1.CashFlowStatement.ValuesEntry
+	nil,                                       // 113: yfinance_grpc.v1alpha1.GetMajorHoldersResponse.HoldersEntry
+	nil,                                       // 114: yfinance_grpc.v1alpha1.GetMultipleInfoResponse.InfoEntry
+	nil,                                       // 115: yfinance_grpc.v1alpha1.InsiderPurchaseSummaryRow.ValuesEntry
+	(*timestamppb.Timestamp)(nil),             // 116: google.protobuf.Timestamp
 }
 var file_yfinance_grpc_v1alpha1_ticker_proto_depIdxs = []int32{
 	2,   // 0: yfinance_grpc.v1alpha1.GetInfoResponse.info:type_name -> yfinance_grpc.v1alpha1.TickerInfo
-	114, // 1: yfinance_grpc.v1alpha1.GetHistoryRequest.start:type_name -> google.protobuf.Timestamp
-	114, // 2: yfinance_grpc.v1alpha1.GetHistoryRequest.end:type_name -> google.protobuf.Timestamp
+	116, // 1: yfinance_grpc.v1alpha1.GetHistoryRequest.start:type_name -> google.protobuf.Timestamp
+	116, // 2: yfinance_grpc.v1alpha1.GetHistoryRequest.end:type_name -> google.protobuf.Timestamp
 	5,   // 3: yfinance_grpc.v1alpha1.GetHistoryResponse.rows:type_name -> yfinance_grpc.v1alpha1.HistoryRow
-	114, // 4: yfinance_grpc.v1alpha1.HistoryRow.date:type_name -> google.protobuf.Timestamp
+	116, // 4: yfinance_grpc.v1alpha1.HistoryRow.date:type_name -> google.protobuf.Timestamp
 	8,   // 5: yfinance_grpc.v1alpha1.GetDividendsResponse.rows:type_name -> yfinance_grpc.v1alpha1.DividendRow
-	114, // 6: yfinance_grpc.v1alpha1.DividendRow.date:type_name -> google.protobuf.Timestamp
+	116, // 6: yfinance_grpc.v1alpha1.DividendRow.date:type_name -> google.protobuf.Timestamp
 	11,  // 7: yfinance_grpc.v1alpha1.GetSplitsResponse.rows:type_name -> yfinance_grpc.v1alpha1.SplitRow
-	114, // 8: yfinance_grpc.v1alpha1.SplitRow.date:type_name -> google.protobuf.Timestamp
+	116, // 8: yfinance_grpc.v1alpha1.SplitRow.date:type_name -> google.protobuf.Timestamp
 	14,  // 9: yfinance_grpc.v1alpha1.GetActionsResponse.rows:type_name -> yfinance_grpc.v1alpha1.ActionRow
-	114, // 10: yfinance_grpc.v1alpha1.ActionRow.date:type_name -> google.protobuf.Timestamp
+	116, // 10: yfinance_grpc.v1alpha1.ActionRow.date:type_name -> google.protobuf.Timestamp
 	17,  // 11: yfinance_grpc.v1alpha1.GetFinancialsResponse.statements:type_name -> yfinance_grpc.v1alpha1.FinancialStatement
-	114, // 12: yfinance_grpc.v1alpha1.FinancialStatement.date:type_name -> google.protobuf.Timestamp
-	108, // 13: yfinance_grpc.v1alpha1.FinancialStatement.values:type_name -> yfinance_grpc.v1alpha1.FinancialStatement.ValuesEntry
+	116, // 12: yfinance_grpc.v1alpha1.FinancialStatement.date:type_name -> google.protobuf.Timestamp
+	110, // 13: yfinance_grpc.v1alpha1.FinancialStatement.values:type_name -> yfinance_grpc.v1alpha1.FinancialStatement.ValuesEntry
 	20,  // 14: yfinance_grpc.v1alpha1.GetBalanceSheetResponse.statements:type_name -> yfinance_grpc.v1alpha1.BalanceSheetStatement
-	114, // 15: yfinance_grpc.v1alpha1.BalanceSheetStatement.date:type_name -> google.protobuf.Timestamp
-	109, // 16: yfinance_grpc.v1alpha1.BalanceSheetStatement.values:type_name -> yfinance_grpc.v1alpha1.BalanceSheetStatement.ValuesEntry
+	116, // 15: yfinance_grpc.v1alpha1.BalanceSheetStatement.date:type_name -> google.protobuf.Timestamp
+	111, // 16: yfinance_grpc.v1alpha1.BalanceSheetStatement.values:type_name -> yfinance_grpc.v1alpha1.BalanceSheetStatement.ValuesEntry
 	23,  // 17: yfinance_grpc.v1alpha1.GetCashFlowResponse.statements:type_name -> yfinance_grpc.v1alpha1.CashFlowStatement
-	114, // 18: yfinance_grpc.v1alpha1.CashFlowStatement.date:type_name -> google.protobuf.Timestamp
-	110, // 19: yfinance_grpc.v1alpha1.CashFlowStatement.values:type_name -> yfinance_grpc.v1alpha1.CashFlowStatement.ValuesEntry
+	116, // 18: yfinance_grpc.v1alpha1.CashFlowStatement.date:type_name -> google.protobuf.Timestamp
+	112, // 19: yfinance_grpc.v1alpha1.CashFlowStatement.values:type_name -> yfinance_grpc.v1alpha1.CashFlowStatement.ValuesEntry
 	26,  // 20: yfinance_grpc.v1alpha1.GetEarningsResponse.rows:type_name -> yfinance_grpc.v1alpha1.EarningsRow
-	114, // 21: yfinance_grpc.v1alpha1.EarningsRow.date:type_name -> google.protobuf.Timestamp
+	116, // 21: yfinance_grpc.v1alpha1.EarningsRow.date:type_name -> google.protobuf.Timestamp
 	29,  // 22: yfinance_grpc.v1alpha1.GetRecommendationsResponse.rows:type_name -> yfinance_grpc.v1alpha1.RecommendationRow
-	114, // 23: yfinance_grpc.v1alpha1.RecommendationRow.date:type_name -> google.protobuf.Timestamp
+	116, // 23: yfinance_grpc.v1alpha1.RecommendationRow.date:type_name -> google.protobuf.Timestamp
 	34,  // 24: yfinance_grpc.v1alpha1.GetOptionChainResponse.calls:type_name -> yfinance_grpc.v1alpha1.OptionContract
 	34,  // 25: yfinance_grpc.v1alpha1.GetOptionChainResponse.puts:type_name -> yfinance_grpc.v1alpha1.OptionContract
-	114, // 26: yfinance_grpc.v1alpha1.OptionContract.last_trade_date:type_name -> google.protobuf.Timestamp
+	116, // 26: yfinance_grpc.v1alpha1.OptionContract.last_trade_date:type_name -> google.protobuf.Timestamp
 	37,  // 27: yfinance_grpc.v1alpha1.GetCalendarResponse.earnings:type_name -> yfinance_grpc.v1alpha1.EarningsDate
 	38,  // 28: yfinance_grpc.v1alpha1.GetCalendarResponse.ex_dividend_date:type_name -> yfinance_grpc.v1alpha1.DividendDate
 	39,  // 29: yfinance_grpc.v1alpha1.GetCalendarResponse.events:type_name -> yfinance_grpc.v1alpha1.CalendarEvent
-	114, // 30: yfinance_grpc.v1alpha1.EarningsDate.start:type_name -> google.protobuf.Timestamp
-	114, // 31: yfinance_grpc.v1alpha1.EarningsDate.end:type_name -> google.protobuf.Timestamp
-	114, // 32: yfinance_grpc.v1alpha1.DividendDate.date:type_name -> google.protobuf.Timestamp
-	114, // 33: yfinance_grpc.v1alpha1.CalendarEvent.date:type_name -> google.protobuf.Timestamp
+	116, // 30: yfinance_grpc.v1alpha1.EarningsDate.start:type_name -> google.protobuf.Timestamp
+	116, // 31: yfinance_grpc.v1alpha1.EarningsDate.end:type_name -> google.protobuf.Timestamp
+	116, // 32: yfinance_grpc.v1alpha1.DividendDate.date:type_name -> google.protobuf.Timestamp
+	116, // 33: yfinance_grpc.v1alpha1.CalendarEvent.date:type_name -> google.protobuf.Timestamp
 	42,  // 34: yfinance_grpc.v1alpha1.GetNewsResponse.articles:type_name -> yfinance_grpc.v1alpha1.NewsArticle
-	114, // 35: yfinance_grpc.v1alpha1.NewsArticle.provider_publish_time:type_name -> google.protobuf.Timestamp
-	111, // 36: yfinance_grpc.v1alpha1.GetMajorHoldersResponse.holders:type_name -> yfinance_grpc.v1alpha1.GetMajorHoldersResponse.HoldersEntry
+	116, // 35: yfinance_grpc.v1alpha1.NewsArticle.provider_publish_time:type_name -> google.protobuf.Timestamp
+	113, // 36: yfinance_grpc.v1alpha1.GetMajorHoldersResponse.holders:type_name -> yfinance_grpc.v1alpha1.GetMajorHoldersResponse.HoldersEntry
 	47,  // 37: yfinance_grpc.v1alpha1.GetInstitutionalHoldersResponse.holders:type_name -> yfinance_grpc.v1alpha1.InstitutionalHolder
-	114, // 38: yfinance_grpc.v1alpha1.InstitutionalHolder.date_reported:type_name -> google.protobuf.Timestamp
+	116, // 38: yfinance_grpc.v1alpha1.InstitutionalHolder.date_reported:type_name -> google.protobuf.Timestamp
 	50,  // 39: yfinance_grpc.v1alpha1.GetMutualFundHoldersResponse.holders:type_name -> yfinance_grpc.v1alpha1.MutualFundHolder
-	114, // 40: yfinance_grpc.v1alpha1.MutualFundHolder.date_reported:type_name -> google.protobuf.Timestamp
-	112, // 41: yfinance_grpc.v1alpha1.GetMultipleInfoResponse.info:type_name -> yfinance_grpc.v1alpha1.GetMultipleInfoResponse.InfoEntry
-	114, // 42: yfinance_grpc.v1alpha1.DownloadHistoryRequest.start:type_name -> google.protobuf.Timestamp
-	114, // 43: yfinance_grpc.v1alpha1.DownloadHistoryRequest.end:type_name -> google.protobuf.Timestamp
+	116, // 40: yfinance_grpc.v1alpha1.MutualFundHolder.date_reported:type_name -> google.protobuf.Timestamp
+	114, // 41: yfinance_grpc.v1alpha1.GetMultipleInfoResponse.info:type_name -> yfinance_grpc.v1alpha1.GetMultipleInfoResponse.InfoEntry
+	116, // 42: yfinance_grpc.v1alpha1.DownloadHistoryRequest.start:type_name -> google.protobuf.Timestamp
+	116, // 43: yfinance_grpc.v1alpha1.DownloadHistoryRequest.end:type_name -> google.protobuf.Timestamp
 	5,   // 44: yfinance_grpc.v1alpha1.DownloadHistoryResponse.rows:type_name -> yfinance_grpc.v1alpha1.HistoryRow
 	57,  // 45: yfinance_grpc.v1alpha1.GetCapitalGainsResponse.rows:type_name -> yfinance_grpc.v1alpha1.CapitalGainsRow
-	114, // 46: yfinance_grpc.v1alpha1.CapitalGainsRow.date:type_name -> google.protobuf.Timestamp
-	114, // 47: yfinance_grpc.v1alpha1.GetSharesHistoryRequest.start:type_name -> google.protobuf.Timestamp
-	114, // 48: yfinance_grpc.v1alpha1.GetSharesHistoryRequest.end:type_name -> google.protobuf.Timestamp
+	116, // 46: yfinance_grpc.v1alpha1.CapitalGainsRow.date:type_name -> google.protobuf.Timestamp
+	116, // 47: yfinance_grpc.v1alpha1.GetSharesHistoryRequest.start:type_name -> google.protobuf.Timestamp
+	116, // 48: yfinance_grpc.v1alpha1.GetSharesHistoryRequest.end:type_name -> google.protobuf.Timestamp
 	60,  // 49: yfinance_grpc.v1alpha1.GetSharesHistoryResponse.rows:type_name -> yfinance_grpc.v1alpha1.SharesHistoryRow
-	114, // 50: yfinance_grpc.v1alpha1.SharesHistoryRow.date:type_name -> google.protobuf.Timestamp
+	116, // 50: yfinance_grpc.v1alpha1.SharesHistoryRow.date:type_name -> google.protobuf.Timestamp
 	65,  // 51: yfinance_grpc.v1alpha1.GetFastInfoResponse.info:type_name -> yfinance_grpc.v1alpha1.FastInfo
 	70,  // 52: yfinance_grpc.v1alpha1.GetInsiderPurchasesResponse.rows:type_name -> yfinance_grpc.v1alpha1.InsiderPurchaseSummaryRow
-	113, // 53: yfinance_grpc.v1alpha1.InsiderPurchaseSummaryRow.values:type_name -> yfinance_grpc.v1alpha1.InsiderPurchaseSummaryRow.ValuesEntry
+	115, // 53: yfinance_grpc.v1alpha1.InsiderPurchaseSummaryRow.values:type_name -> yfinance_grpc.v1alpha1.InsiderPurchaseSummaryRow.ValuesEntry
 	73,  // 54: yfinance_grpc.v1alpha1.GetInsiderTransactionsResponse.transactions:type_name -> yfinance_grpc.v1alpha1.InsiderTransaction
-	114, // 55: yfinance_grpc.v1alpha1.InsiderTransaction.start_date:type_name -> google.protobuf.Timestamp
+	116, // 55: yfinance_grpc.v1alpha1.InsiderTransaction.start_date:type_name -> google.protobuf.Timestamp
 	76,  // 56: yfinance_grpc.v1alpha1.GetInsiderRosterHoldersResponse.holders:type_name -> yfinance_grpc.v1alpha1.InsiderRosterHolder
-	114, // 57: yfinance_grpc.v1alpha1.InsiderRosterHolder.most_recent_transaction:type_name -> google.protobuf.Timestamp
+	116, // 57: yfinance_grpc.v1alpha1.InsiderRosterHolder.most_recent_transaction:type_name -> google.protobuf.Timestamp
 	81,  // 58: yfinance_grpc.v1alpha1.GetRecommendationsSummaryResponse.rows:type_name -> yfinance_grpc.v1alpha1.RecommendationSummaryRow
 	84,  // 59: yfinance_grpc.v1alpha1.GetEarningsEstimateResponse.rows:type_name -> yfinance_grpc.v1alpha1.EarningsEstimateRow
 	87,  // 60: yfinance_grpc.v1alpha1.GetRevenueEstimateResponse.rows:type_name -> yfinance_grpc.v1alpha1.RevenueEstimateRow
 	90,  // 61: yfinance_grpc.v1alpha1.GetEarningsHistoryResponse.rows:type_name -> yfinance_grpc.v1alpha1.EarningsHistoryRow
-	114, // 62: yfinance_grpc.v1alpha1.EarningsHistoryRow.date:type_name -> google.protobuf.Timestamp
+	116, // 62: yfinance_grpc.v1alpha1.EarningsHistoryRow.date:type_name -> google.protobuf.Timestamp
 	93,  // 63: yfinance_grpc.v1alpha1.GetEpsTrendResponse.rows:type_name -> yfinance_grpc.v1alpha1.EpsTrendRow
 	96,  // 64: yfinance_grpc.v1alpha1.GetEpsRevisionsResponse.rows:type_name -> yfinance_grpc.v1alpha1.EpsRevisionsRow
 	99,  // 65: yfinance_grpc.v1alpha1.GetGrowthEstimatesResponse.rows:type_name -> yfinance_grpc.v1alpha1.GrowthEstimatesRow
 	102, // 66: yfinance_grpc.v1alpha1.GetEarningsDatesResponse.rows:type_name -> yfinance_grpc.v1alpha1.EarningsDateRow
-	114, // 67: yfinance_grpc.v1alpha1.EarningsDateRow.date:type_name -> google.protobuf.Timestamp
+	116, // 67: yfinance_grpc.v1alpha1.EarningsDateRow.date:type_name -> google.protobuf.Timestamp
 	107, // 68: yfinance_grpc.v1alpha1.GetSecFilingsResponse.filings:type_name -> yfinance_grpc.v1alpha1.SecFiling
-	114, // 69: yfinance_grpc.v1alpha1.SecFiling.date:type_name -> google.protobuf.Timestamp
-	2,   // 70: yfinance_grpc.v1alpha1.GetMultipleInfoResponse.InfoEntry.value:type_name -> yfinance_grpc.v1alpha1.TickerInfo
-	0,   // 71: yfinance_grpc.v1alpha1.TickerService.GetInfo:input_type -> yfinance_grpc.v1alpha1.GetInfoRequest
-	3,   // 72: yfinance_grpc.v1alpha1.TickerService.GetHistory:input_type -> yfinance_grpc.v1alpha1.GetHistoryRequest
-	6,   // 73: yfinance_grpc.v1alpha1.TickerService.GetDividends:input_type -> yfinance_grpc.v1alpha1.GetDividendsRequest
-	9,   // 74: yfinance_grpc.v1alpha1.TickerService.GetSplits:input_type -> yfinance_grpc.v1alpha1.GetSplitsRequest
-	12,  // 75: yfinance_grpc.v1alpha1.TickerService.GetActions:input_type -> yfinance_grpc.v1alpha1.GetActionsRequest
-	15,  // 76: yfinance_grpc.v1alpha1.TickerService.GetFinancials:input_type -> yfinance_grpc.v1alpha1.GetFinancialsRequest
-	18,  // 77: yfinance_grpc.v1alpha1.TickerService.GetBalanceSheet:input_type -> yfinance_grpc.v1alpha1.GetBalanceSheetRequest
-	21,  // 78: yfinance_grpc.v1alpha1.TickerService.GetCashFlow:input_type -> yfinance_grpc.v1alpha1.GetCashFlowRequest
-	24,  // 79: yfinance_grpc.v1alpha1.TickerService.GetEarnings:input_type -> yfinance_grpc.v1alpha1.GetEarningsRequest
-	27,  // 80: yfinance_grpc.v1alpha1.TickerService.GetRecommendations:input_type -> yfinance_grpc.v1alpha1.GetRecommendationsRequest
-	30,  // 81: yfinance_grpc.v1alpha1.TickerService.GetOptions:input_type -> yfinance_grpc.v1alpha1.GetOptionsRequest
-	32,  // 82: yfinance_grpc.v1alpha1.TickerService.GetOptionChain:input_type -> yfinance_grpc.v1alpha1.GetOptionChainRequest
-	35,  // 83: yfinance_grpc.v1alpha1.TickerService.GetCalendar:input_type -> yfinance_grpc.v1alpha1.GetCalendarRequest
-	40,  // 84: yfinance_grpc.v1alpha1.TickerService.GetNews:input_type -> yfinance_grpc.v1alpha1.GetNewsRequest
-	43,  // 85: yfinance_grpc.v1alpha1.TickerService.GetMajorHolders:input_type -> yfinance_grpc.v1alpha1.GetMajorHoldersRequest
-	45,  // 86: yfinance_grpc.v1alpha1.TickerService.GetInstitutionalHolders:input_type -> yfinance_grpc.v1alpha1.GetInstitutionalHoldersRequest
-	48,  // 87: yfinance_grpc.v1alpha1.TickerService.GetMutualFundHolders:input_type -> yfinance_grpc.v1alpha1.GetMutualFundHoldersRequest
-	51,  // 88: yfinance_grpc.v1alpha1.TickerService.GetMultipleInfo:input_type -> yfinance_grpc.v1alpha1.GetMultipleInfoRequest
-	53,  // 89: yfinance_grpc.v1alpha1.TickerService.DownloadHistory:input_type -> yfinance_grpc.v1alpha1.DownloadHistoryRequest
-	55,  // 90: yfinance_grpc.v1alpha1.TickerService.GetCapitalGains:input_type -> yfinance_grpc.v1alpha1.GetCapitalGainsRequest
-	58,  // 91: yfinance_grpc.v1alpha1.TickerService.GetSharesHistory:input_type -> yfinance_grpc.v1alpha1.GetSharesHistoryRequest
-	61,  // 92: yfinance_grpc.v1alpha1.TickerService.GetIsin:input_type -> yfinance_grpc.v1alpha1.GetIsinRequest
-	63,  // 93: yfinance_grpc.v1alpha1.TickerService.GetFastInfo:input_type -> yfinance_grpc.v1alpha1.GetFastInfoRequest
-	66,  // 94: yfinance_grpc.v1alpha1.TickerService.GetSustainability:input_type -> yfinance_grpc.v1alpha1.GetSustainabilityRequest
-	68,  // 95: yfinance_grpc.v1alpha1.TickerService.GetInsiderPurchases:input_type -> yfinance_grpc.v1alpha1.GetInsiderPurchasesRequest
-	71,  // 96: yfinance_grpc.v1alpha1.TickerService.GetInsiderTransactions:input_type -> yfinance_grpc.v1alpha1.GetInsiderTransactionsRequest
-	74,  // 97: yfinance_grpc.v1alpha1.TickerService.GetInsiderRosterHolders:input_type -> yfinance_grpc.v1alpha1.GetInsiderRosterHoldersRequest
-	77,  // 98: yfinance_grpc.v1alpha1.TickerService.GetAnalystPriceTargets:input_type -> yfinance_grpc.v1alpha1.GetAnalystPriceTargetsRequest
-	79,  // 99: yfinance_grpc.v1alpha1.TickerService.GetRecommendationsSummary:input_type -> yfinance_grpc.v1alpha1.GetRecommendationsSummaryRequest
-	82,  // 100: yfinance_grpc.v1alpha1.TickerService.GetEarningsEstimate:input_type -> yfinance_grpc.v1alpha1.GetEarningsEstimateRequest
-	85,  // 101: yfinance_grpc.v1alpha1.TickerService.GetRevenueEstimate:input_type -> yfinance_grpc.v1alpha1.GetRevenueEstimateRequest
-	88,  // 102: yfinance_grpc.v1alpha1.TickerService.GetEarningsHistory:input_type -> yfinance_grpc.v1alpha1.GetEarningsHistoryRequest
-	91,  // 103: yfinance_grpc.v1alpha1.TickerService.GetEpsTrend:input_type -> yfinance_grpc.v1alpha1.GetEpsTrendRequest
-	94,  // 104: yfinance_grpc.v1alpha1.TickerService.GetEpsRevisions:input_type -> yfinance_grpc.v1alpha1.GetEpsRevisionsRequest
-	97,  // 105: yfinance_grpc.v1alpha1.TickerService.GetGrowthEstimates:input_type -> yfinance_grpc.v1alpha1.GetGrowthEstimatesRequest
-	100, // 106: yfinance_grpc.v1alpha1.TickerService.GetEarningsDates:input_type -> yfinance_grpc.v1alpha1.GetEarningsDatesRequest
-	103, // 107: yfinance_grpc.v1alpha1.TickerService.GetHistoryMetadata:input_type -> yfinance_grpc.v1alpha1.GetHistoryMetadataRequest
-	105, // 108: yfinance_grpc.v1alpha1.TickerService.GetSecFilings:input_type -> yfinance_grpc.v1alpha1.GetSecFilingsRequest
-	1,   // 109: yfinance_grpc.v1alpha1.TickerService.GetInfo:output_type -> yfinance_grpc.v1alpha1.GetInfoResponse
-	4,   // 110: yfinance_grpc.v1alpha1.TickerService.GetHistory:output_type -> yfinance_grpc.v1alpha1.GetHistoryResponse
-	7,   // 111: yfinance_grpc.v1alpha1.TickerService.GetDividends:output_type -> yfinance_grpc.v1alpha1.GetDividendsResponse
-	10,  // 112: yfinance_grpc.v1alpha1.TickerService.GetSplits:output_type -> yfinance_grpc.v1alpha1.GetSplitsResponse
-	13,  // 113: yfinance_grpc.v1alpha1.TickerService.GetActions:output_type -> yfinance_grpc.v1alpha1.GetActionsResponse
-	16,  // 114: yfinance_grpc.v1alpha1.TickerService.GetFinancials:output_type -> yfinance_grpc.v1alpha1.GetFinancialsResponse
-	19,  // 115: yfinance_grpc.v1alpha1.TickerService.GetBalanceSheet:output_type -> yfinance_grpc.v1alpha1.GetBalanceSheetResponse
-	22,  // 116: yfinance_grpc.v1alpha1.TickerService.GetCashFlow:output_type -> yfinance_grpc.v1alpha1.GetCashFlowResponse
-	25,  // 117: yfinance_grpc.v1alpha1.TickerService.GetEarnings:output_type -> yfinance_grpc.v1alpha1.GetEarningsResponse
-	28,  // 118: yfinance_grpc.v1alpha1.TickerService.GetRecommendations:output_type -> yfinance_grpc.v1alpha1.GetRecommendationsResponse
-	31,  // 119: yfinance_grpc.v1alpha1.TickerService.GetOptions:output_type -> yfinance_grpc.v1alpha1.GetOptionsResponse
-	33,  // 120: yfinance_grpc.v1alpha1.TickerService.GetOptionChain:output_type -> yfinance_grpc.v1alpha1.GetOptionChainResponse
-	36,  // 121: yfinance_grpc.v1alpha1.TickerService.GetCalendar:output_type -> yfinance_grpc.v1alpha1.GetCalendarResponse
-	41,  // 122: yfinance_grpc.v1alpha1.TickerService.GetNews:output_type -> yfinance_grpc.v1alpha1.GetNewsResponse
-	44,  // 123: yfinance_grpc.v1alpha1.TickerService.GetMajorHolders:output_type -> yfinance_grpc.v1alpha1.GetMajorHoldersResponse
-	46,  // 124: yfinance_grpc.v1alpha1.TickerService.GetInstitutionalHolders:output_type -> yfinance_grpc.v1alpha1.GetInstitutionalHoldersResponse
-	49,  // 125: yfinance_grpc.v1alpha1.TickerService.GetMutualFundHolders:output_type -> yfinance_grpc.v1alpha1.GetMutualFundHoldersResponse
-	52,  // 126: yfinance_grpc.v1alpha1.TickerService.GetMultipleInfo:output_type -> yfinance_grpc.v1alpha1.GetMultipleInfoResponse
-	54,  // 127: yfinance_grpc.v1alpha1.TickerService.DownloadHistory:output_type -> yfinance_grpc.v1alpha1.DownloadHistoryResponse
-	56,  // 128: yfinance_grpc.v1alpha1.TickerService.GetCapitalGains:output_type -> yfinance_grpc.v1alpha1.GetCapitalGainsResponse
-	59,  // 129: yfinance_grpc.v1alpha1.TickerService.GetSharesHistory:output_type -> yfinance_grpc.v1alpha1.GetSharesHistoryResponse
-	62,  // 130: yfinance_grpc.v1alpha1.TickerService.GetIsin:output_type -> yfinance_grpc.v1alpha1.GetIsinResponse
-	64,  // 131: yfinance_grpc.v1alpha1.TickerService.GetFastInfo:output_type -> yfinance_grpc.v1alpha1.GetFastInfoResponse
-	67,  // 132: yfinance_grpc.v1alpha1.TickerService.GetSustainability:output_type -> yfinance_grpc.v1alpha1.GetSustainabilityResponse
-	69,  // 133: yfinance_grpc.v1alpha1.TickerService.GetInsiderPurchases:output_type -> yfinance_grpc.v1alpha1.GetInsiderPurchasesResponse
-	72,  // 134: yfinance_grpc.v1alpha1.TickerService.GetInsiderTransactions:output_type -> yfinance_grpc.v1alpha1.GetInsiderTransactionsResponse
-	75,  // 135: yfinance_grpc.v1alpha1.TickerService.GetInsiderRosterHolders:output_type -> yfinance_grpc.v1alpha1.GetInsiderRosterHoldersResponse
-	78,  // 136: yfinance_grpc.v1alpha1.TickerService.GetAnalystPriceTargets:output_type -> yfinance_grpc.v1alpha1.GetAnalystPriceTargetsResponse
-	80,  // 137: yfinance_grpc.v1alpha1.TickerService.GetRecommendationsSummary:output_type -> yfinance_grpc.v1alpha1.GetRecommendationsSummaryResponse
-	83,  // 138: yfinance_grpc.v1alpha1.TickerService.GetEarningsEstimate:output_type -> yfinance_grpc.v1alpha1.GetEarningsEstimateResponse
-	86,  // 139: yfinance_grpc.v1alpha1.TickerService.GetRevenueEstimate:output_type -> yfinance_grpc.v1alpha1.GetRevenueEstimateResponse
-	89,  // 140: yfinance_grpc.v1alpha1.TickerService.GetEarningsHistory:output_type -> yfinance_grpc.v1alpha1.GetEarningsHistoryResponse
-	92,  // 141: yfinance_grpc.v1alpha1.TickerService.GetEpsTrend:output_type -> yfinance_grpc.v1alpha1.GetEpsTrendResponse
-	95,  // 142: yfinance_grpc.v1alpha1.TickerService.GetEpsRevisions:output_type -> yfinance_grpc.v1alpha1.GetEpsRevisionsResponse
-	98,  // 143: yfinance_grpc.v1alpha1.TickerService.GetGrowthEstimates:output_type -> yfinance_grpc.v1alpha1.GetGrowthEstimatesResponse
-	101, // 144: yfinance_grpc.v1alpha1.TickerService.GetEarningsDates:output_type -> yfinance_grpc.v1alpha1.GetEarningsDatesResponse
-	104, // 145: yfinance_grpc.v1alpha1.TickerService.GetHistoryMetadata:output_type -> yfinance_grpc.v1alpha1.GetHistoryMetadataResponse
-	106, // 146: yfinance_grpc.v1alpha1.TickerService.GetSecFilings:output_type -> yfinance_grpc.v1alpha1.GetSecFilingsResponse
-	109, // [109:147] is the sub-list for method output_type
-	71,  // [71:109] is the sub-list for method input_type
-	71,  // [71:71] is the sub-list for extension type_name
-	71,  // [71:71] is the sub-list for extension extendee
-	0,   // [0:71] is the sub-list for field type_name
+	116, // 69: yfinance_grpc.v1alpha1.SecFiling.date:type_name -> google.protobuf.Timestamp
+	116, // 70: yfinance_grpc.v1alpha1.StreamQuotesResponse.time:type_name -> google.protobuf.Timestamp
+	2,   // 71: yfinance_grpc.v1alpha1.GetMultipleInfoResponse.InfoEntry.value:type_name -> yfinance_grpc.v1alpha1.TickerInfo
+	0,   // 72: yfinance_grpc.v1alpha1.TickerService.GetInfo:input_type -> yfinance_grpc.v1alpha1.GetInfoRequest
+	3,   // 73: yfinance_grpc.v1alpha1.TickerService.GetHistory:input_type -> yfinance_grpc.v1alpha1.GetHistoryRequest
+	6,   // 74: yfinance_grpc.v1alpha1.TickerService.GetDividends:input_type -> yfinance_grpc.v1alpha1.GetDividendsRequest
+	9,   // 75: yfinance_grpc.v1alpha1.TickerService.GetSplits:input_type -> yfinance_grpc.v1alpha1.GetSplitsRequest
+	12,  // 76: yfinance_grpc.v1alpha1.TickerService.GetActions:input_type -> yfinance_grpc.v1alpha1.GetActionsRequest
+	15,  // 77: yfinance_grpc.v1alpha1.TickerService.GetFinancials:input_type -> yfinance_grpc.v1alpha1.GetFinancialsRequest
+	18,  // 78: yfinance_grpc.v1alpha1.TickerService.GetBalanceSheet:input_type -> yfinance_grpc.v1alpha1.GetBalanceSheetRequest
+	21,  // 79: yfinance_grpc.v1alpha1.TickerService.GetCashFlow:input_type -> yfinance_grpc.v1alpha1.GetCashFlowRequest
+	24,  // 80: yfinance_grpc.v1alpha1.TickerService.GetEarnings:input_type -> yfinance_grpc.v1alpha1.GetEarningsRequest
+	27,  // 81: yfinance_grpc.v1alpha1.TickerService.GetRecommendations:input_type -> yfinance_grpc.v1alpha1.GetRecommendationsRequest
+	30,  // 82: yfinance_grpc.v1alpha1.TickerService.GetOptions:input_type -> yfinance_grpc.v1alpha1.GetOptionsRequest
+	32,  // 83: yfinance_grpc.v1alpha1.TickerService.GetOptionChain:input_type -> yfinance_grpc.v1alpha1.GetOptionChainRequest
+	35,  // 84: yfinance_grpc.v1alpha1.TickerService.GetCalendar:input_type -> yfinance_grpc.v1alpha1.GetCalendarRequest
+	40,  // 85: yfinance_grpc.v1alpha1.TickerService.GetNews:input_type -> yfinance_grpc.v1alpha1.GetNewsRequest
+	43,  // 86: yfinance_grpc.v1alpha1.TickerService.GetMajorHolders:input_type -> yfinance_grpc.v1alpha1.GetMajorHoldersRequest
+	45,  // 87: yfinance_grpc.v1alpha1.TickerService.GetInstitutionalHolders:input_type -> yfinance_grpc.v1alpha1.GetInstitutionalHoldersRequest
+	48,  // 88: yfinance_grpc.v1alpha1.TickerService.GetMutualFundHolders:input_type -> yfinance_grpc.v1alpha1.GetMutualFundHoldersRequest
+	51,  // 89: yfinance_grpc.v1alpha1.TickerService.GetMultipleInfo:input_type -> yfinance_grpc.v1alpha1.GetMultipleInfoRequest
+	53,  // 90: yfinance_grpc.v1alpha1.TickerService.DownloadHistory:input_type -> yfinance_grpc.v1alpha1.DownloadHistoryRequest
+	55,  // 91: yfinance_grpc.v1alpha1.TickerService.GetCapitalGains:input_type -> yfinance_grpc.v1alpha1.GetCapitalGainsRequest
+	58,  // 92: yfinance_grpc.v1alpha1.TickerService.GetSharesHistory:input_type -> yfinance_grpc.v1alpha1.GetSharesHistoryRequest
+	61,  // 93: yfinance_grpc.v1alpha1.TickerService.GetIsin:input_type -> yfinance_grpc.v1alpha1.GetIsinRequest
+	63,  // 94: yfinance_grpc.v1alpha1.TickerService.GetFastInfo:input_type -> yfinance_grpc.v1alpha1.GetFastInfoRequest
+	66,  // 95: yfinance_grpc.v1alpha1.TickerService.GetSustainability:input_type -> yfinance_grpc.v1alpha1.GetSustainabilityRequest
+	68,  // 96: yfinance_grpc.v1alpha1.TickerService.GetInsiderPurchases:input_type -> yfinance_grpc.v1alpha1.GetInsiderPurchasesRequest
+	71,  // 97: yfinance_grpc.v1alpha1.TickerService.GetInsiderTransactions:input_type -> yfinance_grpc.v1alpha1.GetInsiderTransactionsRequest
+	74,  // 98: yfinance_grpc.v1alpha1.TickerService.GetInsiderRosterHolders:input_type -> yfinance_grpc.v1alpha1.GetInsiderRosterHoldersRequest
+	77,  // 99: yfinance_grpc.v1alpha1.TickerService.GetAnalystPriceTargets:input_type -> yfinance_grpc.v1alpha1.GetAnalystPriceTargetsRequest
+	79,  // 100: yfinance_grpc.v1alpha1.TickerService.GetRecommendationsSummary:input_type -> yfinance_grpc.v1alpha1.GetRecommendationsSummaryRequest
+	82,  // 101: yfinance_grpc.v1alpha1.TickerService.GetEarningsEstimate:input_type -> yfinance_grpc.v1alpha1.GetEarningsEstimateRequest
+	85,  // 102: yfinance_grpc.v1alpha1.TickerService.GetRevenueEstimate:input_type -> yfinance_grpc.v1alpha1.GetRevenueEstimateRequest
+	88,  // 103: yfinance_grpc.v1alpha1.TickerService.GetEarningsHistory:input_type -> yfinance_grpc.v1alpha1.GetEarningsHistoryRequest
+	91,  // 104: yfinance_grpc.v1alpha1.TickerService.GetEpsTrend:input_type -> yfinance_grpc.v1alpha1.GetEpsTrendRequest
+	94,  // 105: yfinance_grpc.v1alpha1.TickerService.GetEpsRevisions:input_type -> yfinance_grpc.v1alpha1.GetEpsRevisionsRequest
+	97,  // 106: yfinance_grpc.v1alpha1.TickerService.GetGrowthEstimates:input_type -> yfinance_grpc.v1alpha1.GetGrowthEstimatesRequest
+	100, // 107: yfinance_grpc.v1alpha1.TickerService.GetEarningsDates:input_type -> yfinance_grpc.v1alpha1.GetEarningsDatesRequest
+	103, // 108: yfinance_grpc.v1alpha1.TickerService.GetHistoryMetadata:input_type -> yfinance_grpc.v1alpha1.GetHistoryMetadataRequest
+	105, // 109: yfinance_grpc.v1alpha1.TickerService.GetSecFilings:input_type -> yfinance_grpc.v1alpha1.GetSecFilingsRequest
+	108, // 110: yfinance_grpc.v1alpha1.TickerService.StreamQuotes:input_type -> yfinance_grpc.v1alpha1.StreamQuotesRequest
+	1,   // 111: yfinance_grpc.v1alpha1.TickerService.GetInfo:output_type -> yfinance_grpc.v1alpha1.GetInfoResponse
+	4,   // 112: yfinance_grpc.v1alpha1.TickerService.GetHistory:output_type -> yfinance_grpc.v1alpha1.GetHistoryResponse
+	7,   // 113: yfinance_grpc.v1alpha1.TickerService.GetDividends:output_type -> yfinance_grpc.v1alpha1.GetDividendsResponse
+	10,  // 114: yfinance_grpc.v1alpha1.TickerService.GetSplits:output_type -> yfinance_grpc.v1alpha1.GetSplitsResponse
+	13,  // 115: yfinance_grpc.v1alpha1.TickerService.GetActions:output_type -> yfinance_grpc.v1alpha1.GetActionsResponse
+	16,  // 116: yfinance_grpc.v1alpha1.TickerService.GetFinancials:output_type -> yfinance_grpc.v1alpha1.GetFinancialsResponse
+	19,  // 117: yfinance_grpc.v1alpha1.TickerService.GetBalanceSheet:output_type -> yfinance_grpc.v1alpha1.GetBalanceSheetResponse
+	22,  // 118: yfinance_grpc.v1alpha1.TickerService.GetCashFlow:output_type -> yfinance_grpc.v1alpha1.GetCashFlowResponse
+	25,  // 119: yfinance_grpc.v1alpha1.TickerService.GetEarnings:output_type -> yfinance_grpc.v1alpha1.GetEarningsResponse
+	28,  // 120: yfinance_grpc.v1alpha1.TickerService.GetRecommendations:output_type -> yfinance_grpc.v1alpha1.GetRecommendationsResponse
+	31,  // 121: yfinance_grpc.v1alpha1.TickerService.GetOptions:output_type -> yfinance_grpc.v1alpha1.GetOptionsResponse
+	33,  // 122: yfinance_grpc.v1alpha1.TickerService.GetOptionChain:output_type -> yfinance_grpc.v1alpha1.GetOptionChainResponse
+	36,  // 123: yfinance_grpc.v1alpha1.TickerService.GetCalendar:output_type -> yfinance_grpc.v1alpha1.GetCalendarResponse
+	41,  // 124: yfinance_grpc.v1alpha1.TickerService.GetNews:output_type -> yfinance_grpc.v1alpha1.GetNewsResponse
+	44,  // 125: yfinance_grpc.v1alpha1.TickerService.GetMajorHolders:output_type -> yfinance_grpc.v1alpha1.GetMajorHoldersResponse
+	46,  // 126: yfinance_grpc.v1alpha1.TickerService.GetInstitutionalHolders:output_type -> yfinance_grpc.v1alpha1.GetInstitutionalHoldersResponse
+	49,  // 127: yfinance_grpc.v1alpha1.TickerService.GetMutualFundHolders:output_type -> yfinance_grpc.v1alpha1.GetMutualFundHoldersResponse
+	52,  // 128: yfinance_grpc.v1alpha1.TickerService.GetMultipleInfo:output_type -> yfinance_grpc.v1alpha1.GetMultipleInfoResponse
+	54,  // 129: yfinance_grpc.v1alpha1.TickerService.DownloadHistory:output_type -> yfinance_grpc.v1alpha1.DownloadHistoryResponse
+	56,  // 130: yfinance_grpc.v1alpha1.TickerService.GetCapitalGains:output_type -> yfinance_grpc.v1alpha1.GetCapitalGainsResponse
+	59,  // 131: yfinance_grpc.v1alpha1.TickerService.GetSharesHistory:output_type -> yfinance_grpc.v1alpha1.GetSharesHistoryResponse
+	62,  // 132: yfinance_grpc.v1alpha1.TickerService.GetIsin:output_type -> yfinance_grpc.v1alpha1.GetIsinResponse
+	64,  // 133: yfinance_grpc.v1alpha1.TickerService.GetFastInfo:output_type -> yfinance_grpc.v1alpha1.GetFastInfoResponse
+	67,  // 134: yfinance_grpc.v1alpha1.TickerService.GetSustainability:output_type -> yfinance_grpc.v1alpha1.GetSustainabilityResponse
+	69,  // 135: yfinance_grpc.v1alpha1.TickerService.GetInsiderPurchases:output_type -> yfinance_grpc.v1alpha1.GetInsiderPurchasesResponse
+	72,  // 136: yfinance_grpc.v1alpha1.TickerService.GetInsiderTransactions:output_type -> yfinance_grpc.v1alpha1.GetInsiderTransactionsResponse
+	75,  // 137: yfinance_grpc.v1alpha1.TickerService.GetInsiderRosterHolders:output_type -> yfinance_grpc.v1alpha1.GetInsiderRosterHoldersResponse
+	78,  // 138: yfinance_grpc.v1alpha1.TickerService.GetAnalystPriceTargets:output_type -> yfinance_grpc.v1alpha1.GetAnalystPriceTargetsResponse
+	80,  // 139: yfinance_grpc.v1alpha1.TickerService.GetRecommendationsSummary:output_type -> yfinance_grpc.v1alpha1.GetRecommendationsSummaryResponse
+	83,  // 140: yfinance_grpc.v1alpha1.TickerService.GetEarningsEstimate:output_type -> yfinance_grpc.v1alpha1.GetEarningsEstimateResponse
+	86,  // 141: yfinance_grpc.v1alpha1.TickerService.GetRevenueEstimate:output_type -> yfinance_grpc.v1alpha1.GetRevenueEstimateResponse
+	89,  // 142: yfinance_grpc.v1alpha1.TickerService.GetEarningsHistory:output_type -> yfinance_grpc.v1alpha1.GetEarningsHistoryResponse
+	92,  // 143: yfinance_grpc.v1alpha1.TickerService.GetEpsTrend:output_type -> yfinance_grpc.v1alpha1.GetEpsTrendResponse
+	95,  // 144: yfinance_grpc.v1alpha1.TickerService.GetEpsRevisions:output_type -> yfinance_grpc.v1alpha1.GetEpsRevisionsResponse
+	98,  // 145: yfinance_grpc.v1alpha1.TickerService.GetGrowthEstimates:output_type -> yfinance_grpc.v1alpha1.GetGrowthEstimatesResponse
+	101, // 146: yfinance_grpc.v1alpha1.TickerService.GetEarningsDates:output_type -> yfinance_grpc.v1alpha1.GetEarningsDatesResponse
+	104, // 147: yfinance_grpc.v1alpha1.TickerService.GetHistoryMetadata:output_type -> yfinance_grpc.v1alpha1.GetHistoryMetadataResponse
+	106, // 148: yfinance_grpc.v1alpha1.TickerService.GetSecFilings:output_type -> yfinance_grpc.v1alpha1.GetSecFilingsResponse
+	109, // 149: yfinance_grpc.v1alpha1.TickerService.StreamQuotes:output_type -> yfinance_grpc.v1alpha1.StreamQuotesResponse
+	111, // [111:150] is the sub-list for method output_type
+	72,  // [72:111] is the sub-list for method input_type
+	72,  // [72:72] is the sub-list for extension type_name
+	72,  // [72:72] is the sub-list for extension extendee
+	0,   // [0:72] is the sub-list for field type_name
 }
 
 func init() { file_yfinance_grpc_v1alpha1_ticker_proto_init() }
@@ -7955,7 +8173,7 @@ func file_yfinance_grpc_v1alpha1_ticker_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_yfinance_grpc_v1alpha1_ticker_proto_rawDesc), len(file_yfinance_grpc_v1alpha1_ticker_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   114,
+			NumMessages:   116,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -205,6 +205,11 @@ class TickerServiceStub:
                 request_serializer=yfinance__grpc_dot_v1alpha1_dot_ticker__pb2.GetSecFilingsRequest.SerializeToString,
                 response_deserializer=yfinance__grpc_dot_v1alpha1_dot_ticker__pb2.GetSecFilingsResponse.FromString,
                 _registered_method=True)
+        self.StreamQuotes = channel.unary_stream(
+                '/yfinance_grpc.v1alpha1.TickerService/StreamQuotes',
+                request_serializer=yfinance__grpc_dot_v1alpha1_dot_ticker__pb2.StreamQuotesRequest.SerializeToString,
+                response_deserializer=yfinance__grpc_dot_v1alpha1_dot_ticker__pb2.StreamQuotesResponse.FromString,
+                _registered_method=True)
 
 
 class TickerServiceServicer:
@@ -484,6 +489,18 @@ class TickerServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def StreamQuotes(self, request, context):
+        """StreamQuotes streams live quotes for the tickers, pushed by Yahoo Finance's
+        quote WebSocket as they change, until the client cancels. A ticker another
+        stream already follows starts with its last quote; otherwise the first
+        quote arrives with the next change, which may be hours away while its
+        market is closed. Returns RESOURCE_EXHAUSTED when the server is at its
+        limit of open streams.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_TickerServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -676,6 +693,11 @@ def add_TickerServiceServicer_to_server(servicer, server):
                     servicer.GetSecFilings,
                     request_deserializer=yfinance__grpc_dot_v1alpha1_dot_ticker__pb2.GetSecFilingsRequest.FromString,
                     response_serializer=yfinance__grpc_dot_v1alpha1_dot_ticker__pb2.GetSecFilingsResponse.SerializeToString,
+            ),
+            'StreamQuotes': grpc.unary_stream_rpc_method_handler(
+                    servicer.StreamQuotes,
+                    request_deserializer=yfinance__grpc_dot_v1alpha1_dot_ticker__pb2.StreamQuotesRequest.FromString,
+                    response_serializer=yfinance__grpc_dot_v1alpha1_dot_ticker__pb2.StreamQuotesResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -1705,6 +1727,33 @@ class TickerService:
             '/yfinance_grpc.v1alpha1.TickerService/GetSecFilings',
             yfinance__grpc_dot_v1alpha1_dot_ticker__pb2.GetSecFilingsRequest.SerializeToString,
             yfinance__grpc_dot_v1alpha1_dot_ticker__pb2.GetSecFilingsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def StreamQuotes(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_stream(
+            request,
+            target,
+            '/yfinance_grpc.v1alpha1.TickerService/StreamQuotes',
+            yfinance__grpc_dot_v1alpha1_dot_ticker__pb2.StreamQuotesRequest.SerializeToString,
+            yfinance__grpc_dot_v1alpha1_dot_ticker__pb2.StreamQuotesResponse.FromString,
             options,
             channel_credentials,
             insecure,

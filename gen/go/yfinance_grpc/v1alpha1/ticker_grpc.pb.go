@@ -57,6 +57,7 @@ const (
 	TickerService_GetEarningsDates_FullMethodName          = "/yfinance_grpc.v1alpha1.TickerService/GetEarningsDates"
 	TickerService_GetHistoryMetadata_FullMethodName        = "/yfinance_grpc.v1alpha1.TickerService/GetHistoryMetadata"
 	TickerService_GetSecFilings_FullMethodName             = "/yfinance_grpc.v1alpha1.TickerService/GetSecFilings"
+	TickerService_StreamQuotes_FullMethodName              = "/yfinance_grpc.v1alpha1.TickerService/StreamQuotes"
 )
 
 // TickerServiceClient is the client API for TickerService service.
@@ -149,6 +150,13 @@ type TickerServiceClient interface {
 	GetHistoryMetadata(ctx context.Context, in *GetHistoryMetadataRequest, opts ...grpc.CallOption) (*GetHistoryMetadataResponse, error)
 	// GetSecFilings returns SEC filings for a ticker
 	GetSecFilings(ctx context.Context, in *GetSecFilingsRequest, opts ...grpc.CallOption) (*GetSecFilingsResponse, error)
+	// StreamQuotes streams live quotes for the tickers, pushed by Yahoo Finance's
+	// quote WebSocket as they change, until the client cancels. A ticker another
+	// stream already follows starts with its last quote; otherwise the first
+	// quote arrives with the next change, which may be hours away while its
+	// market is closed. Returns RESOURCE_EXHAUSTED when the server is at its
+	// limit of open streams.
+	StreamQuotes(ctx context.Context, in *StreamQuotesRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[StreamQuotesResponse], error)
 }
 
 type tickerServiceClient struct {
@@ -549,6 +557,25 @@ func (c *tickerServiceClient) GetSecFilings(ctx context.Context, in *GetSecFilin
 	return out, nil
 }
 
+func (c *tickerServiceClient) StreamQuotes(ctx context.Context, in *StreamQuotesRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[StreamQuotesResponse], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &TickerService_ServiceDesc.Streams[1], TickerService_StreamQuotes_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[StreamQuotesRequest, StreamQuotesResponse]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type TickerService_StreamQuotesClient = grpc.ServerStreamingClient[StreamQuotesResponse]
+
 // TickerServiceServer is the server API for TickerService service.
 // All implementations must embed UnimplementedTickerServiceServer
 // for forward compatibility.
@@ -639,6 +666,13 @@ type TickerServiceServer interface {
 	GetHistoryMetadata(context.Context, *GetHistoryMetadataRequest) (*GetHistoryMetadataResponse, error)
 	// GetSecFilings returns SEC filings for a ticker
 	GetSecFilings(context.Context, *GetSecFilingsRequest) (*GetSecFilingsResponse, error)
+	// StreamQuotes streams live quotes for the tickers, pushed by Yahoo Finance's
+	// quote WebSocket as they change, until the client cancels. A ticker another
+	// stream already follows starts with its last quote; otherwise the first
+	// quote arrives with the next change, which may be hours away while its
+	// market is closed. Returns RESOURCE_EXHAUSTED when the server is at its
+	// limit of open streams.
+	StreamQuotes(*StreamQuotesRequest, grpc.ServerStreamingServer[StreamQuotesResponse]) error
 	mustEmbedUnimplementedTickerServiceServer()
 }
 
@@ -762,6 +796,9 @@ func (UnimplementedTickerServiceServer) GetHistoryMetadata(context.Context, *Get
 }
 func (UnimplementedTickerServiceServer) GetSecFilings(context.Context, *GetSecFilingsRequest) (*GetSecFilingsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetSecFilings not implemented")
+}
+func (UnimplementedTickerServiceServer) StreamQuotes(*StreamQuotesRequest, grpc.ServerStreamingServer[StreamQuotesResponse]) error {
+	return status.Error(codes.Unimplemented, "method StreamQuotes not implemented")
 }
 func (UnimplementedTickerServiceServer) mustEmbedUnimplementedTickerServiceServer() {}
 func (UnimplementedTickerServiceServer) testEmbeddedByValue()                       {}
@@ -1461,6 +1498,17 @@ func _TickerService_GetSecFilings_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TickerService_StreamQuotes_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(StreamQuotesRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(TickerServiceServer).StreamQuotes(m, &grpc.GenericServerStream[StreamQuotesRequest, StreamQuotesResponse]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type TickerService_StreamQuotesServer = grpc.ServerStreamingServer[StreamQuotesResponse]
+
 // TickerService_ServiceDesc is the grpc.ServiceDesc for TickerService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1621,6 +1669,11 @@ var TickerService_ServiceDesc = grpc.ServiceDesc{
 		{
 			StreamName:    "DownloadHistory",
 			Handler:       _TickerService_DownloadHistory_Handler,
+			ServerStreams: true,
+		},
+		{
+			StreamName:    "StreamQuotes",
+			Handler:       _TickerService_StreamQuotes_Handler,
 			ServerStreams: true,
 		},
 	},

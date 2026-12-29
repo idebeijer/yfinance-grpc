@@ -1246,3 +1246,41 @@ class SecFiling(_message.Message):
     title: str
     url: str
     def __init__(self, date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., type: _Optional[str] = ..., title: _Optional[str] = ..., url: _Optional[str] = ...) -> None: ...
+
+class StreamQuotesRequest(_message.Message):
+    __slots__ = ("tickers",)
+    TICKERS_FIELD_NUMBER: _ClassVar[int]
+    tickers: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, tickers: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class StreamQuotesResponse(_message.Message):
+    __slots__ = ("ticker", "price", "time", "currency", "exchange", "change", "change_percent", "previous_close", "open", "day_high", "day_low", "day_volume", "bid", "ask")
+    TICKER_FIELD_NUMBER: _ClassVar[int]
+    PRICE_FIELD_NUMBER: _ClassVar[int]
+    TIME_FIELD_NUMBER: _ClassVar[int]
+    CURRENCY_FIELD_NUMBER: _ClassVar[int]
+    EXCHANGE_FIELD_NUMBER: _ClassVar[int]
+    CHANGE_FIELD_NUMBER: _ClassVar[int]
+    CHANGE_PERCENT_FIELD_NUMBER: _ClassVar[int]
+    PREVIOUS_CLOSE_FIELD_NUMBER: _ClassVar[int]
+    OPEN_FIELD_NUMBER: _ClassVar[int]
+    DAY_HIGH_FIELD_NUMBER: _ClassVar[int]
+    DAY_LOW_FIELD_NUMBER: _ClassVar[int]
+    DAY_VOLUME_FIELD_NUMBER: _ClassVar[int]
+    BID_FIELD_NUMBER: _ClassVar[int]
+    ASK_FIELD_NUMBER: _ClassVar[int]
+    ticker: str
+    price: float
+    time: _timestamp_pb2.Timestamp
+    currency: str
+    exchange: str
+    change: float
+    change_percent: float
+    previous_close: float
+    open: float
+    day_high: float
+    day_low: float
+    day_volume: int
+    bid: float
+    ask: float
+    def __init__(self, ticker: _Optional[str] = ..., price: _Optional[float] = ..., time: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., currency: _Optional[str] = ..., exchange: _Optional[str] = ..., change: _Optional[float] = ..., change_percent: _Optional[float] = ..., previous_close: _Optional[float] = ..., open: _Optional[float] = ..., day_high: _Optional[float] = ..., day_low: _Optional[float] = ..., day_volume: _Optional[int] = ..., bid: _Optional[float] = ..., ask: _Optional[float] = ...) -> None: ...

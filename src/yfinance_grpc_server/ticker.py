@@ -9,6 +9,10 @@ from yfinance_grpc.v1alpha1 import ticker_pb2, ticker_pb2_grpc
 
 from yfinance_grpc_server.convert import is_missing, safe_float, safe_int, safe_str, to_timestamp
 from yfinance_grpc_server.errors import invalid_argument, not_found, require, rpc, unimplemented
+from yfinance_grpc_server.quotes import QuoteHub
+
+# How often an idle StreamQuotes call checks that its client is still there.
+_STREAM_POLL = 1.0
 
 logger = logging.getLogger(__name__)
 
@@ -214,6 +218,18 @@ def _report_missing(context, missing: list[str]) -> None:
 
 class TickerServiceServicer(ticker_pb2_grpc.TickerServiceServicer):
     """Implementation of the TickerService gRPC service"""
+
+    def __init__(self, quotes: QuoteHub | None = None) -> None:
+        # A hub opens no socket until its first subscription.
+        self._quotes = quotes if quotes is not None else QuoteHub()
+
+    @rpc
+    def StreamQuotes(self, request, context):
+        """Stream live quotes for the tickers until the client cancels"""
+        with self._quotes.subscribe(_symbols(request.tickers)) as subscription:
+            while context.is_active():
+                if (quote := subscription.get(timeout=_STREAM_POLL)) is not None:
+                    yield quote
 
     @rpc
     def GetInfo(self, request, context):

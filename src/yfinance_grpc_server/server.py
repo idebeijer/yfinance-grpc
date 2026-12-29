@@ -19,6 +19,7 @@ from yfinance_grpc.v1alpha1 import (
 )
 
 from yfinance_grpc_server.market import MarketServiceServicer
+from yfinance_grpc_server.quotes import QuoteHub
 from yfinance_grpc_server.search import SearchServiceServicer
 from yfinance_grpc_server.sector import SectorServiceServicer
 from yfinance_grpc_server.ticker import TickerServiceServicer
@@ -36,10 +37,16 @@ _SERVICE_NAMES = (
 )
 
 
-def build_server(max_workers: int = 10) -> grpc.Server:
-    """Create a server with every service and reflection registered (not started)."""
+def build_server(max_workers: int = 10, quotes: QuoteHub | None = None) -> grpc.Server:
+    """Create a server with every service and reflection registered (not started).
+
+    Each open StreamQuotes call holds a worker thread, so by default at most half
+    of ``max_workers`` may be open at once, leaving the rest for unary calls.
+    """
+    if quotes is None:
+        quotes = QuoteHub(max_streams=max(1, max_workers // 2))
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=max_workers))
-    ticker_pb2_grpc.add_TickerServiceServicer_to_server(TickerServiceServicer(), server)
+    ticker_pb2_grpc.add_TickerServiceServicer_to_server(TickerServiceServicer(quotes), server)
     search_pb2_grpc.add_SearchServiceServicer_to_server(SearchServiceServicer(), server)
     market_pb2_grpc.add_MarketServiceServicer_to_server(MarketServiceServicer(), server)
     sector_pb2_grpc.add_SectorServiceServicer_to_server(SectorServiceServicer(), server)
@@ -54,7 +61,8 @@ def serve(port: int = DEFAULT_PORT, max_workers: int = 10, grace: float = 10.0) 
     seconds to finish, so rolling updates don't cut requests off. Keep
     ``grace`` below the orchestrator's kill timeout (Kubernetes: 30s default).
     """
-    server = build_server(max_workers)
+    quotes = QuoteHub(max_streams=max(1, max_workers // 2))
+    server = build_server(max_workers, quotes)
     server.add_insecure_port(f"0.0.0.0:{port}")
     server.start()
     logger.info("Server listening on port %d with reflection enabled", port)
@@ -66,4 +74,5 @@ def serve(port: int = DEFAULT_PORT, max_workers: int = 10, grace: float = 10.0) 
     signal.signal(signal.SIGTERM, shutdown)
     signal.signal(signal.SIGINT, shutdown)
     server.wait_for_termination()
+    quotes.close()
     logger.info("Server stopped")

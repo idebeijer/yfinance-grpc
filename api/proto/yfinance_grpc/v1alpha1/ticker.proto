@@ -128,6 +128,14 @@ service TickerService {
 
   // GetSecFilings returns SEC filings for a ticker
   rpc GetSecFilings(GetSecFilingsRequest) returns (GetSecFilingsResponse);
+
+  // StreamQuotes streams live quotes for the tickers, pushed by Yahoo Finance's
+  // quote WebSocket as they change, until the client cancels. A ticker another
+  // stream already follows starts with its last quote; otherwise the first
+  // quote arrives with the next change, which may be hours away while its
+  // market is closed. Returns RESOURCE_EXHAUSTED when the server is at its
+  // limit of open streams.
+  rpc StreamQuotes(StreamQuotesRequest) returns (stream StreamQuotesResponse);
 }
 
 // ========== GetInfo ==========
@@ -940,4 +948,28 @@ message SecFiling {
   string type = 2;
   string title = 3;
   string url = 4;
+}
+
+// ========== StreamQuotes ==========
+
+message StreamQuotesRequest {
+  repeated string tickers = 1; // Ticker symbols (e.g., ["AAPL", "^GSPC"])
+}
+
+// One quote update. Fields Yahoo leaves out of an update are zero.
+message StreamQuotesResponse {
+  string ticker = 1;
+  double price = 2;
+  google.protobuf.Timestamp time = 3; // When Yahoo priced it
+  string currency = 4;
+  string exchange = 5;
+  double change = 6; // From previous_close
+  double change_percent = 7;
+  double previous_close = 8;
+  double open = 9;
+  double day_high = 10;
+  double day_low = 11;
+  int64 day_volume = 12;
+  double bid = 13;
+  double ask = 14;
 }

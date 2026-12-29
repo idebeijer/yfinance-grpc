@@ -29,6 +29,10 @@ The server exposes 44 RPCs across four gRPC services currently covering a subset
 - **GetHistory**: Historical OHLCV data with configurable period, interval and adjustments
 - **DownloadHistory**: Stream historical data for multiple tickers (server-streaming RPC); symbols without data are reported in `missing-tickers` trailing metadata
 
+### Live Quotes
+
+- **StreamQuotes**: Live quotes pushed by Yahoo Finance's quote WebSocket as prices change, until the client cancels (server-streaming RPC); every stream shares one upstream connection
+
 ### Corporate Actions
 
 - **GetDividends**: Dividend payment history
@@ -145,7 +149,7 @@ uv run yfinance-grpc --port 6000 --log-level debug
 |------|----------------------|---------|
 | `--port` | `PORT` | `50059` |
 | `--log-level` | `LOG_LEVEL` | `INFO` |
-| `--max-workers` | — | `10` |
+| `--max-workers` | — | `10` (half of them may hold `StreamQuotes` streams) |
 
 ### Running the Python Client Example
 
